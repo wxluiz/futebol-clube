@@ -1,0 +1,25 @@
+import { Request, Response } from 'express';
+import UserService from '../services/UserService';
+import mapStatusHTTP from '../utils/mapStatusHTTP';
+
+export default class UserController {
+  constructor(private userService = new UserService()) {}
+
+  public login = async (req: Request, res: Response) => {
+    const { email, password } = req.body;
+
+    const serviceResponse = await this.userService.login(email, password);
+
+    if (serviceResponse.status !== 'SUCESSFUL') {
+      return res.status(mapStatusHTTP(serviceResponse.status)).json(serviceResponse.data);
+    }
+
+    return res.status(200).json(serviceResponse.data);
+  };
+
+  public role = async (req: Request, res: Response) => {
+    const { role } = req.body;
+
+    return res.status(200).json({ role });
+  };
+}
