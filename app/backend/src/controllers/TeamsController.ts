@@ -15,7 +15,7 @@ export default class TeamsController {
 
     const serviceResponse = await this.teamsService.getById(+id);
 
-    if (serviceResponse.status !== 'SUCESSFUL') {
+    if (serviceResponse.status !== 'SUCCESSFUL') {
       return res.status(mapStatusHTTP(serviceResponse.status)).json(serviceResponse.data);
     }
 

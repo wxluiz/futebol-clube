@@ -10,7 +10,7 @@ export default class UserController {
 
     const serviceResponse = await this.userService.login(email, password);
 
-    if (serviceResponse.status !== 'SUCESSFUL') {
+    if (serviceResponse.status !== 'SUCCESSFUL') {
       return res.status(mapStatusHTTP(serviceResponse.status)).json(serviceResponse.data);
     }
 
@@ -18,7 +18,7 @@ export default class UserController {
   };
 
   public role = async (req: Request, res: Response) => {
-    const { role } = req.body;
+    const { role } = res.locals.data;
 
     return res.status(200).json({ role });
   };

@@ -39,7 +39,7 @@ export default class Validations {
 
     const { role } = verifyToken as validToken;
 
-    req.body = { role };
+    res.locals.data = { role };
 
     next();
   }

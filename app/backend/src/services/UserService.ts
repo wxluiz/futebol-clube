@@ -17,6 +17,6 @@ export default class UserService {
 
     const token = await this.token.sign({ id: user.id, role: user.role });
 
-    return { status: 'SUCESSFUL', data: { token } };
+    return { status: 'SUCCESSFUL', data: { token } };
   };
 }

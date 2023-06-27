@@ -3,7 +3,7 @@ import SequelizeTeams from '../database/models/SequelizeTeams';
 export default class TeamsService {
   public getAll = async () => {
     const allTeams = await SequelizeTeams.findAll();
-    return { status: 'SUCESSFUL', data: allTeams };
+    return { status: 'SUCCESSFUL', data: allTeams };
   };
 
   public getById = async (id: number) => {
@@ -11,6 +11,6 @@ export default class TeamsService {
 
     if (!team) return { status: 'NOT_FOUND', data: { message: 'team not found' } };
 
-    return { status: 'SUCESSFUL', data: team };
+    return { status: 'SUCCESSFUL', data: team };
   };
 }
